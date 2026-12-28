@@ -1,0 +1,170 @@
+{
+  "gpus": 1,
+  "prompts": 1024,
+  "split_seed": 11122026,
+  "seed": 11122026,
+  "student_sigmas": [
+    0.9968847352024922,
+    0.934,
+    0.76,
+    0.11
+  ],
+  "recipe": {
+    "model": {
+      "name": "wan_t2v",
+      "max_sequence_length": 512,
+      "running_dtype": "bf16",
+      "transformer_param_dtype": "fp32",
+      "vae_dtype": "fp32",
+      "load_vae": true,
+      "load_text_encoder": true,
+      "load_transformer": true,
+      "fake": {
+        "name": "wan_t2v",
+        "transformer_param_dtype": "fp32"
+      },
+      "teacher": {
+        "name": "wan_t2v",
+        "transformer_param_dtype": "bf16"
+      },
+      "latent_dtype": "fp32"
+    },
+    "distributed": {
+      "backend": "nccl",
+      "timeout_minutes": 60,
+      "sequence_parallel": {
+        "enabled": false,
+        "size": 1
+      },
+      "fsdp2": {
+        "enabled": false,
+        "size": 1,
+        "reshard_after_forward": {
+          "root_reshard": false,
+          "block_reshard": true
+        },
+        "mixed_precision": {
+          "param_dtype": "bf16",
+          "reduce_dtype": "fp32",
+          "output_dtype": null,
+          "cast_forward_inputs": false
+        }
+      }
+    },
+    "data": {
+      "train": {
+        "name": "prompt_dataset",
+        "num_workers": 0,
+        "pin_memory": true,
+        "shuffle": true,
+        "drop_last": true
+      },
+      "val": {
+        "name": "prompt_dataset",
+        "max_samples": 8,
+        "num_workers": 0,
+        "shuffle": false
+      }
+    },
+    "scheduler": {
+      "min_sigma": 0.02,
+      "max_sigma": 0.98,
+      "num_train_timesteps": 1000,
+      "timestep_distribution": "uniform",
+      "time_shift_settings": {
+        "do_time_shift": true,
+        "shift_type": "linear",
+        "time_shift_mu": 5.0,
+        "time_shift_power": 1.0,
+        "sigma_min": 0.0,
+        "extra_one_step": true
+      }
+    },
+    "training": {
+      "method": "dmd",
+      "max_train_iters": 100,
+      "gradient_accumulation_iters": 4,
+      "gradient_checkpointing": true,
+      "lr_scheduler": "constant",
+      "lr_warmup_iters": 0,
+      "save_every_iters": 25,
+      "save_total_limit": 2,
+      "dmd": {
+        "ida": {
+          "enabled": false
+        },
+        "div_loss": {
+          "enabled": false
+        },
+        "num_inference_steps": 4,
+        "fake_update_ratio": 1,
+        "generation_shapes": [
+          {
+            "value": [
+              81,
+              480,
+              832
+            ]
+          }
+        ],
+        "ts_schedule": false,
+        "ts_schedule_max": false,
+        "same_step_across_blocks": true,
+        "context_noise": 0,
+        "fake_real": {
+          "enabled": false
+        },
+        "rollout": {
+          "use_ste": false
+        }
+      },
+      "student": {
+        "train_type": "full",
+        "optimizer": {
+          "learning_rate": 4e-07,
+          "adam_beta1": 0.0,
+          "adam_beta2": 0.999,
+          "weight_decay": 0.01,
+          "adam_epsilon": 1e-08
+        }
+      },
+      "fake": {
+        "train_type": "full",
+        "optimizer": {
+          "learning_rate": 8e-08,
+          "adam_beta1": 0.0,
+          "adam_beta2": 0.999,
+          "weight_decay": 0.01,
+          "adam_epsilon": 1e-08
+        }
+      },
+      "teacher": {
+        "guidance_scale": 5.0,
+        "cfg_norm": "none"
+      },
+      "save_consolidated_student": true
+    },
+    "inference": {
+      "method": "wan_t2v_infer",
+      "default_width": 832,
+      "default_height": 480,
+      "num_frames": 81,
+      "num_inference_steps": 4,
+      "fps": 16,
+      "enable_cfg": false,
+      "cfg_guidance_scale": 1.0,
+      "seed": 11122026,
+      "infer_every_iters": 25,
+      "scheduler_type": "euler",
+      "unipc_shift": 8.0
+    },
+    "logging": {
+      "rank_zero_only": true,
+      "train_log_every_iters": 1,
+      "infer_log_every_steps": 1
+    },
+    "resume": {
+      "auto_resume": true
+    }
+  }
+}

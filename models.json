@@ -1,0 +1,32 @@
+{
+  "wan": {
+    "repo": "Wan-AI/Wan2.1-T2V-1.3B",
+    "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+    "files": [
+      "config.json",
+      "diffusion_pytorch_model.safetensors",
+      "models_t5_umt5-xxl-enc-bf16.pth",
+      "google/umt5-xxl/*",
+      "Wan2.1_VAE.pth"
+    ],
+    "student_repo": "SpurX-ai/Wan2.1-T2V-1.3B-PDMD-4step",
+    "student_revision": "4f79f66b7bc2aa5c5fb6b2ed80ede019ebd219ec",
+    "student": "wan-1.3b-pdmd-971.pt",
+    "sha256": "a1b3fa1d1f8aacb797232e3208d2000a2b5ab1ad83ab82e0945d67cf807ef15f",
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": 16,
+    "sigmas": [
+      0.9968847352024922,
+      0.934,
+      0.76,
+      0.11,
+      0
+    ],
+    "task": "t2v",
+    "engine": "wan",
+    "multiple": 16,
+    "train": "wan"
+  }
+}
