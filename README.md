@@ -2,6 +2,8 @@
 
 SpurX / Countdn AI의 Wan2.1 T2V 1.3B 증류 연구 코드. [최종 Student 가중치](https://huggingface.co/SpurX-ai/Wan2.1-T2V-1.3B-PDMD-4step)로 4-step 영상을 생성하거나 자체 프롬프트로 학습할 수 있다.
 
+**Contributors** · [Chase](https://github.com/yongchae7535) · [Charlie](https://github.com/Charlie-dn) · [WJJEON](https://github.com/WJJEON93)
+
 **관련 링크** · [회사 홈페이지](https://www.countdn.ai/) · [MeeAww 서비스](https://www.meeaww.ai/) · [GitHub](https://github.com/SpurX-ai) · [Hugging Face](https://huggingface.co/SpurX-ai)
 
 ## 실행 환경
